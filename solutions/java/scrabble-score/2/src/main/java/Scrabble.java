@@ -1,0 +1,31 @@
+import java.util.Map;
+import java.util.stream.Collectors;
+
+class Scrabble {
+    private static final Map<String, Integer> SCORES_BY_LETTER_GROUP = Map.of(
+            "AEIOULNRST", 1,
+            "DG", 2,
+            "BCMP", 3,
+            "FHVWY", 4,
+            "K", 5,
+            "JX", 8,
+            "QZ", 10);
+
+    private static final Map<Character, Integer> LETTER_SCORES = SCORES_BY_LETTER_GROUP.entrySet().stream()
+            .flatMap(entry -> entry.getKey().chars()
+                    .mapToObj(letter -> Map.entry((char) letter, entry.getValue())))
+            .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+
+    private final int score;
+
+    Scrabble(String word) {
+        score = word.chars()
+                .map(Character::toUpperCase)
+                .map(letter -> LETTER_SCORES.getOrDefault((char) letter, 0))
+                .sum();
+    }
+
+    int getScore() {
+        return score;
+    }
+}
